@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diwali Wishes – Send Greetings</title>
+  <meta name="description" content="Create and share personalized Diwali greeting cards with beautiful animations."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Hero */
+    .page-hero{padding:5rem 2rem 3rem;text-align:center}
+    .page-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);background:linear-gradient(135deg,var(--gold-light),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.6rem}
+    .page-hero p{color:var(--ivory-dim);opacity:.8;max-width:540px;margin:0 auto}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);border-radius:999px;padding:.4rem 1.2rem;font-family:var(--font-heading);font-size:.78rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+    /* Generator */
+    .generator-section{padding:2rem 2rem 4rem;max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+    @media(max-width:680px){.generator-section{grid-template-columns:1fr;gap:2rem}}
+    /* Form */
+    .wishes-form h2{font-family:var(--font-heading);font-size:1.4rem;color:var(--gold);margin-bottom:1.5rem}
+    .form-group{margin-bottom:1.4rem}
+    .form-group label{display:block;font-family:var(--font-heading);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:.5rem;opacity:.85}
+    .form-group input,.form-group select,.form-group textarea{
+      width:100%;padding:.8rem 1rem;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(245,200,66,.2);
+      border-radius:var(--radius-sm);
+      color:var(--ivory);
+      font-family:var(--font-body);font-size:.95rem;
+      outline:none;transition:var(--transition);
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(245,200,66,.06)}
+    .form-group textarea{resize:vertical;min-height:90px}
+    .form-group select option{background:var(--navy-mid)}
+    /* Theme pills */
+    .theme-grid{display:flex;gap:.6rem;flex-wrap:wrap}
+    .theme-pill{padding:.4rem .9rem;border:1px solid rgba(245,200,66,.25);border-radius:999px;background:transparent;color:var(--ivory-dim);font-size:.8rem;cursor:pointer;transition:var(--transition)}
+    .theme-pill.active,.theme-pill:hover{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);border-color:transparent;font-weight:600}
+    /* Card Viewer */
+    .card-viewer{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+    .card-scene{width:320px;height:400px;perspective:900px;cursor:pointer}
+    .card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+    .card-scene.flipped .card-inner{transform:rotateY(180deg)}
+    .card-face{position:absolute;inset:0;border-radius:var(--radius-md);backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
+    .card-front{background:linear-gradient(160deg,var(--navy-light) 0%,#2a0a4a 100%);border:1px solid rgba(245,200,66,.25);}
+    .card-back{background:linear-gradient(160deg,#3a0a20 0%,var(--navy-mid) 100%);border:1px solid rgba(245,200,66,.25);transform:rotateY(180deg);}
+    /* Front art */
+    .card-front-art{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+    .card-diya-big{font-size:4rem;animation:flicker 1.5s infinite alternate}
+    .card-front-title{font-family:var(--font-display);font-size:1.5rem;color:var(--gold);text-align:center;line-height:1.2}
+    .card-front-sub{font-family:var(--font-heading);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ivory-dim);opacity:.7}
+    .card-dot-ring{display:flex;justify-content:center;gap:.4rem;margin-top:.5rem}
+    .card-dot-ring span{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.6;animation:dotPulse 2s infinite;}
+    .card-dot-ring span:nth-child(2){animation-delay:.3s}
+    .card-dot-ring span:nth-child(3){animation-delay:.6s}
+    @keyframes dotPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.5);opacity:1}}
+    /* Back */
+    .card-back-content{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+    .card-to{font-family:var(--font-heading);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8}
+    .card-recipient{font-family:var(--font-display);font-size:1.6rem;color:var(--gold);word-break:break-word}
+    .card-msg{font-size:.88rem;color:var(--ivory-dim);line-height:1.8;font-style:italic;opacity:.9;max-width:240px}
+    .card-from{font-family:var(--font-heading);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ivory-dim);opacity:.6;margin-top:.4rem}
+    .card-from-name{font-family:var(--font-heading);font-size:.95rem;color:var(--gold-light)}
+    .card-emoji-row{font-size:1.4rem;letter-spacing:.3rem}
+    /* Hint */
+    .card-hint{font-size:.75rem;color:var(--ivory-dim);opacity:.4;font-family:var(--font-heading);letter-spacing:.1em;text-align:center}
+    /* Action buttons */
+    .card-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+    /* Confetti canvas */
+    #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:999}
+    /* Wish messages list */
+    .wishes-wall{padding:3rem 2rem 5rem;max-width:1100px;margin:0 auto}
+    .wishes-wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;margin-top:2rem}
+    .wish-card{padding:1.4rem;text-align:center;border-radius:var(--radius-md)}
+    .wish-card .wc-to{font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;opacity:.8;margin-bottom:.3rem}
+    .wish-card .wc-name{font-family:var(--font-heading);font-size:1.1rem;color:var(--gold);margin-bottom:.5rem}
+    .wish-card .wc-msg{font-size:.83rem;color:var(--ivory-dim);opacity:.75;line-height:1.6;font-style:italic}
+    .wish-card .wc-emoji{font-size:1.5rem;margin-bottom:.4rem}
+    /* Empty state */
+    .wishes-empty{text-align:center;padding:3rem;opacity:.5;font-style:italic;color:var(--ivory-dim)}
+    .page-footer{text-align:center;padding:2rem;font-size:.82rem;color:var(--ivory-dim);opacity:.5;border-top:1px solid rgba(245,200,66,.1)}
+  </style>
+</head>
+<body>
+<div class="stars-bg" aria-hidden="true"></div>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<nav class="navbar" role="navigation">
+  <a href="index.html" class="logo"><span>🪔</span> Diwali Celebration</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="wishes.html" class="active">Wishes</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <header class="page-hero">
+    <div class="hero-badge">🎁 Greeting Card Generator</div>
+    <h1>Send Diwali Wishes</h1>
+    <p>Create a personalized, animated Diwali greeting card for your loved ones in seconds.</p>
+  </header>
+
+  <!-- Generator -->
+  <section class="generator-section" aria-label="Card generator">
+    <!-- Form -->
+    <div class="wishes-form card" style="padding:2rem">
+      <h2>✦ Create Your Card</h2>
+
+      <div class="form-group">
+        <label for="recipientName">Recipient's Name</label>
+        <input type="text" id="recipientName" placeholder="Enter their name…" maxlength="30"/>
+      </div>
+
+      <div class="form-group">
+        <label for="senderName">Your Name</label>
+        <input type="text" id="senderName" placeholder="Your name or family…" maxlength="30"/>
+      </div>
+
+      <div class="form-group">
+        <label>Card Theme</label>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-pill active" data-theme="classic">🪔 Classic</button>
+          <button class="theme-pill" data-theme="roses">🌸 Roses</button>
+          <button class="theme-pill" data-theme="stars">⭐ Stars</button>
+          <button class="theme-pill" data-theme="peacock">🦚 Peacock</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="customMsg">Personal Message (optional)</label>
+        <textarea id="customMsg" placeholder="Write your heartfelt message…" maxlength="200"></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="generateBtn" style="width:100%;justify-content:center">
+        ✨ Generate Card
+      </button>
+    </div>
+
+    <!-- Card viewer -->
+    <div class="card-viewer">
+      <div class="card-scene" id="cardScene" aria-label="Greeting card — click to flip">
+        <div class="card-inner" id="cardInner">
+          <!-- Front -->
+          <div class="card-face card-front" id="cardFront">
+            <div class="card-front-art">
+              <div class="card-diya-big">🪔</div>
+              <div class="card-front-title">Happy<br/>Diwali</div>
+              <div class="card-front-sub">Festival of Lights</div>
+              <div class="card-dot-ring"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <!-- Back -->
+          <div class="card-face card-back" id="cardBack">
+            <div class="card-back-content">
+              <div class="card-emoji-row" id="cardEmoji">🪔✨🎆</div>
+              <div class="card-to">Wishing</div>
+              <div class="card-recipient" id="cardRecipient">Your Loved One</div>
+              <div class="card-msg" id="cardMessage">
+                May this Diwali illuminate your life with joy, peace, and prosperity. Have a sparkling celebration!
+              </div>
+              <div class="card-from">From</div>
+              <div class="card-from-name" id="cardFrom">With Love 🪔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="card-hint">Click the card to flip it</p>
+      <div class="card-actions">
+        <button class="btn btn-primary" id="flipBtn">🔄 Flip Card</button>
+        <button class="btn btn-outline" id="copyBtn">📋 Copy Wish</button>
+        <button class="btn btn-outline" id="saveCardBtn" style="display:none">💾 Save Card</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wishes Wall -->
+  <section class="wishes-wall" aria-label="Wishes wall">
+    <div class="section-divider">🪔</div>
+    <h2 class="section-title">Wishes Wall</h2>
+    <p class="section-subtitle">Cards generated in this session</p>
+    <div class="wishes-wall-grid" id="wishesWall">
+      <p class="wishes-empty" id="wallEmpty">Generate your first card above to see it here ✨</p>
+    </div>
+  </section>
+
+  <footer class="page-footer">🪔 Diwali 2026 · <a href="index.html" style="color:var(--gold);text-decoration:none">Home</a> · <a href="gallery.html" style="color:var(--gold);text-decoration:none">Gallery</a></footer>
+</div>
+
+<script>
+/* NAV */
+document.getElementById('navToggle').addEventListener('click',function(){
+  const nl=document.getElementById('navLinks');
+  const open=nl.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
+});
+
+/* THEMES */
+const THEMES={
+  classic:{emoji:'🪔✨🎆',front:['#0d0d2b','#2a0a4a'],back:['#1a0535','#0d0d2b']},
+  roses:  {emoji:'🌸🌺🌹',front:['#2a0015','#4a1030'],back:['#3a0020','#1a0010']},
+  stars:  {emoji:'⭐🌟💫',front:['#0a1a3a','#0d2a5e'],back:['#051020','#0d1a40']},
+  peacock:{emoji:'🦚🌿💎',front:['#002a1a','#004a30'],back:['#001a10','#002a1a']},
+};
+
+let currentTheme='classic';
+document.querySelectorAll('.theme-pill').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.theme-pill').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTheme=btn.dataset.theme;
+  });
+});
+
+/* DEFAULT MESSAGES */
+const MESSAGES=[
+  'May the divine light of Diwali bring joy, peace, and prosperity into your life. Wishing you a bright and sparkling celebration!',
+  'May Goddess Lakshmi shower you with abundance and happiness. Have a glorious Diwali filled with lights, love, and laughter!',
+  'As the diyas light up the night, may your life always be filled with warmth, colour, and the company of loved ones. Happy Diwali!',
+  'May every lamp lit on this auspicious day guide you toward success, happiness, and endless blessings. Happy Diwali!',
+  'Wishing you a Diwali as bright as the fireworks, as sweet as the mithai, and as warm as the glow of a thousand diyas!',
+];
+
+/* CARD STATE */
+let isFlipped=false;
+
+/* GENERATE */
+document.getElementById('generateBtn').addEventListener('click',()=>{
+  const name=document.getElementById('recipientName').value.trim()||'My Dear One';
+  const from=document.getElementById('senderName').value.trim()||'With Love';
+  const custom=document.getElementById('customMsg').value.trim();
+  const msg=custom||MESSAGES[Math.floor(Math.random()*MESSAGES.length)];
+  const theme=THEMES[currentTheme];
+
+  /* Update card content */
+  document.getElementById('cardRecipient').textContent=name;
+  document.getElementById('cardMessage').textContent=msg;
+  document.getElementById('cardFrom').textContent=from+' 🪔';
+  document.getElementById('cardEmoji').textContent=theme.emoji;
+
+  /* Apply theme colours to faces */
+  const front=document.getElementById('cardFront');
+  const back=document.getElementById('cardBack');
+  front.style.background=`linear-gradient(160deg,${theme.front[0]},${theme.front[1]})`;
+  back.style.background=`linear-gradient(160deg,${theme.back[0]},${theme.back[1]})`;
+
+  /* Auto-flip to back */
+  const scene=document.getElementById('cardScene');
+  if(!isFlipped){scene.classList.add('flipped');isFlipped=true;}
+
+  /* Confetti */
+  launchConfetti();
+
+  /* Add to wall */
+  addToWall(name,from,msg,theme.emoji);
+});
+
+/* FLIP */
+document.getElementById('flipBtn').addEventListener('click',()=>{
+  const scene=document.getElementById('cardScene');
+  isFlipped=!isFlipped;
+  scene.classList.toggle('flipped',isFlipped);
+});
+document.getElementById('cardScene').addEventListener('click',()=>{
+  isFlipped=!isFlipped;
+  document.getElementById('cardScene').classList.toggle('flipped',isFlipped);
+});
+
+/* COPY */
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const name=document.getElementById('cardRecipient').textContent;
+  const msg=document.getElementById('cardMessage').textContent;
+  const from=document.getElementById('cardFrom').textContent;
+  const text=`\u{1F56F} Happy Diwali, ${name}!\n\n${msg}\n\n— ${from}\n\nWishing you a sparkling Festival of Lights! \u{1F386}`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById('copyBtn');
+    btn.textContent='✅ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy Wish',2000);
+  }).catch(()=>alert('Copy failed. Please copy manually.'));
+});
+
+/* WALL */
+const wishesData=[];
+function addToWall(name,from,msg,emoji){
+  wishesData.unshift({name,from,msg,emoji});
+  renderWall();
+}
+function renderWall(){
+  const wall=document.getElementById('wishesWall');
+  const empty=document.getElementById('wallEmpty');
+  if(wishesData.length===0){if(empty)empty.style.display='block';return;}
+  if(empty)empty.style.display='none';
+  wall.innerHTML='';
+  wishesData.forEach(w=>{
+    const div=document.createElement('div');
+    div.className='wish-card card';
+    div.innerHTML=`<div class="wc-emoji">${w.emoji}</div>
+      <div class="wc-to">Dear</div>
+      <div class="wc-name">${w.name}</div>
+      <div class="wc-msg">${w.msg.substring(0,100)}${w.msg.length>100?'…':''}</div>`;
+    wall.appendChild(div);
+  });
+}
+
+/* CONFETTI */
+(function(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[],animating=false;
+
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize(); window.addEventListener('resize',resize);
+
+  const COLS=['#f5c842','#ff8c00','#e85d75','#fde87a','#c0392b','#00b894','#6a0dad','#ffb347','#ffffff'];
+
+  class Piece{
+    constructor(){
+      this.x=Math.random()*W;
+      this.y=-20;
+      this.w=6+Math.random()*8;
+      this.h=10+Math.random()*12;
+      this.color=COLS[Math.floor(Math.random()*COLS.length)];
+      this.vx=(Math.random()-0.5)*4;
+      this.vy=3+Math.random()*5;
+      this.rot=Math.random()*Math.PI*2;
+      this.rotV=(Math.random()-0.5)*0.15;
+      this.alpha=1;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;this.rot+=this.rotV;
+      this.vy+=0.08;
+      if(this.y>H*.75)this.alpha=Math.max(0,this.alpha-0.025);
+    }
+    draw(){
+      ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rot);
+      ctx.globalAlpha=this.alpha;ctx.fillStyle=this.color;
+      ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h);
+      ctx.restore();
+    }
+    isDead(){return this.alpha<=0;}
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    particles=particles.filter(p=>{p.update();p.draw();return !p.isDead();});
+    if(particles.length>0)requestAnimationFrame(loop);
+    else{animating=false;ctx.clearRect(0,0,W,H);}
+  }
+
+  window.launchConfetti=function(){
+    for(let i=0;i<180;i++)setTimeout(()=>particles.push(new Piece()),i*12);
+    if(!animating){animating=true;requestAnimationFrame(loop);}
+  };
+})();
+</script>
+</body>
+</html>

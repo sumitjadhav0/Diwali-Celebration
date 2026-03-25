@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diwali Gallery – Celebration & Rangoli</title>
+  <meta name="description" content="Experience the magic of Diwali — stunning celebrations, rangoli art, and cultural traditions."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ════════════════════════════════════
+       AMBIENT ANIMATION LAYER
+    ════════════════════════════════════ */
+    #sparkle-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.6}
+    .lantern-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .lantern{position:absolute;bottom:-100px;display:flex;flex-direction:column;align-items:center;animation:riseUp linear infinite;opacity:0}
+    .lantern-body{width:28px;height:38px;background:radial-gradient(ellipse at 40% 35%,#ffefb0 0%,#ff8c00 55%,#c0392b 100%);border-radius:50% 50% 40% 40%;box-shadow:0 0 18px 6px rgba(255,180,0,0.7),0 0 40px 12px rgba(255,120,0,0.3);position:relative}
+    .lantern-body::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:14px;height:10px;background:#c8961e;border-radius:50% 50% 0 0}
+    .lantern-body::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:12px;height:8px;background:#c8961e;border-radius:0 0 50% 50%}
+    .lantern-tail{width:2px;height:18px;background:linear-gradient(#c8961e,transparent);margin-top:2px}
+    @keyframes riseUp{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:0.9}80%{opacity:0.7}100%{transform:translateY(-110vh) translateX(var(--drift));opacity:0}}
+
+    /* Diya parade strip */
+    .diya-parade{width:100%;overflow:hidden;padding:1.2rem 0;background:rgba(245,200,66,0.06);border-top:1px solid rgba(245,200,66,0.12);border-bottom:1px solid rgba(245,200,66,0.12);position:relative;z-index:1}
+    .diya-parade-inner{display:flex;gap:2.5rem;animation:marquee 22s linear infinite;width:max-content}
+    .diya-parade span{font-size:1.8rem;filter:drop-shadow(0 0 8px #ff8c00);animation:flicker 1.5s infinite alternate}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* ════════════════════════════════════
+       HERO BANNER
+    ════════════════════════════════════ */
+    .gallery-hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+    .gallery-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(245,200,66,0.12) 0%,transparent 70%)}
+    .gallery-hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);background:linear-gradient(180deg,#fff 0%,var(--gold-light) 30%,var(--gold) 60%,var(--amber) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:1rem;animation:fadeInUp 1s ease both}
+    .gallery-hero p{font-size:1.1rem;color:var(--ivory-dim);opacity:.85;max-width:580px;line-height:1.8;animation:fadeInUp 1s 0.3s ease both}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);border-radius:999px;padding:.4rem 1.2rem;font-family:var(--font-heading);font-size:.78rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeInDown .8s ease both}
+    .hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;animation:fadeInUp 1s 0.5s ease both}
+    .stat-item{text-align:center}
+    .stat-num{font-family:var(--font-display);font-size:2rem;color:var(--gold);display:block}
+    .stat-label{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ivory-dim);opacity:.6;font-family:var(--font-heading)}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ════════════════════════════════════
+       PHOTO GALLERY — MASONRY GRID
+    ════════════════════════════════════ */
+    .photo-section{padding:4rem 2rem;max-width:1300px;margin:0 auto;position:relative;z-index:1}
+    .photo-tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+    .ptab{padding:.5rem 1.4rem;border:1px solid rgba(245,200,66,.3);border-radius:999px;background:transparent;color:var(--ivory-dim);font-family:var(--font-heading);font-size:.78rem;letter-spacing:.1em;cursor:pointer;transition:var(--transition)}
+    .ptab.active,.ptab:hover{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);border-color:transparent;font-weight:700}
+    .photo-grid{columns:3 280px;column-gap:1.2rem;margin-top:1rem}
+    @media(max-width:640px){.photo-grid{columns:1}}
+    /* Photo Card */
+    .photo-card{break-inside:avoid;margin-bottom:1.2rem;border-radius:var(--radius-md);overflow:hidden;position:relative;cursor:pointer;display:block;border:1px solid rgba(245,200,66,0.08);transition:var(--transition)}
+    .photo-card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(245,200,66,0.4);box-shadow:0 12px 48px rgba(245,200,66,0.25)}
+    .photo-card img{width:100%;height:auto;display:block;transition:transform .5s ease}
+    .photo-card:hover img{transform:scale(1.06)}
+    .photo-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,5,30,0.95) 0%,rgba(10,5,30,0.2) 50%,transparent 100%);opacity:0;transition:var(--transition);display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem}
+    .photo-card:hover .photo-card-overlay{opacity:1}
+    .photo-card-overlay h3{font-family:var(--font-heading);font-size:1rem;color:var(--gold);margin-bottom:.3rem}
+    .photo-card-overlay p{font-size:.82rem;color:var(--ivory-dim);opacity:.85;line-height:1.5}
+    .photo-card-overlay .tag{display:inline-block;margin-top:.5rem;padding:.2rem .7rem;background:rgba(245,200,66,.2);border:1px solid rgba(245,200,66,.3);border-radius:999px;font-size:.7rem;color:var(--gold);font-family:var(--font-heading);letter-spacing:.1em}
+    /* Zoom icon */
+    .zoom-icon{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);color:var(--gold);font-size:.9rem;border:1px solid rgba(245,200,66,.3)}
+    .photo-card:hover .zoom-icon{opacity:1}
+
+    /* ════════════════════════════════════
+       LIGHTBOX
+    ════════════════════════════════════ */
+    .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(5,2,20,0.96);display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(12px)}
+    .lightbox.open{display:flex}
+    .lb-inner{max-width:900px;width:100%;position:relative;animation:lbIn .35s ease}
+    @keyframes lbIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+    .lb-img{width:100%;max-height:75vh;object-fit:contain;border-radius:var(--radius-md);border:1px solid rgba(245,200,66,.2);box-shadow:0 0 60px rgba(245,200,66,.15)}
+    .lb-caption{margin-top:1rem;text-align:center}
+    .lb-caption h3{font-family:var(--font-heading);color:var(--gold);font-size:1.1rem;margin-bottom:.3rem}
+    .lb-caption p{font-size:.88rem;color:var(--ivory-dim);opacity:.75}
+    .lb-close{position:absolute;top:-1.5rem;right:0;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.3);color:var(--gold);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+    .lb-close:hover{background:var(--gold);color:var(--navy)}
+    .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);border:1px solid rgba(245,200,66,.3);color:var(--gold);width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+    .lb-nav:hover{background:var(--gold);color:var(--navy)}
+    .lb-prev{left:-60px}.lb-next{right:-60px}
+    @media(max-width:768px){.lb-prev{left:-2px}.lb-next{right:-2px}.lb-prev,.lb-next{position:fixed;bottom:1.5rem;top:auto;transform:none}.lb-prev{left:1rem}.lb-next{right:1rem}}
+
+    /* ════════════════════════════════════
+       RANGOLI CANVAS SECTION
+    ════════════════════════════════════ */
+    .rangoli-section{padding:4rem 2rem 5rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+    .rangoli-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-top:2rem}
+    .rangoli-card{border-radius:var(--radius-md);overflow:hidden;cursor:pointer;position:relative;aspect-ratio:1;transition:var(--transition);background:rgba(13,13,43,.9);border:1px solid rgba(245,200,66,.1)}
+    .rangoli-card:hover{transform:scale(1.05);box-shadow:0 0 32px rgba(245,200,66,.3);border-color:rgba(245,200,66,.4)}
+    .rangoli-card canvas{width:100%;height:100%;display:block}
+    .rangoli-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,43,.92) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;opacity:0;transition:var(--transition)}
+    .rangoli-card:hover .rangoli-card-overlay{opacity:1}
+    .rangoli-card-overlay h3{font-family:var(--font-heading);font-size:.88rem;color:var(--gold);margin-bottom:.15rem}
+    .rangoli-card-overlay p{font-size:.72rem;color:var(--ivory-dim);opacity:.75;line-height:1.4}
+
+    /* ════════════════════════════════════
+       FACTS CAROUSEL
+    ════════════════════════════════════ */
+    .facts-section{padding:4rem 2rem;background:rgba(245,200,66,.04);border-top:1px solid rgba(245,200,66,.1);border-bottom:1px solid rgba(245,200,66,.1);position:relative;z-index:1}
+    .carousel-wrapper{max-width:700px;margin:0 auto;min-height:180px}
+    .fact-slide{display:none;text-align:center;padding:2rem;animation:fadeSlide .6s ease}
+    .fact-slide.active{display:block}
+    @keyframes fadeSlide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .fact-icon{font-size:2.8rem;display:block;margin-bottom:1rem}
+    .fact-slide h3{font-family:var(--font-heading);color:var(--gold);font-size:1.1rem;margin-bottom:.8rem}
+    .fact-slide p{color:var(--ivory-dim);font-size:.95rem;line-height:1.8;max-width:560px;margin:0 auto}
+    .carousel-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2rem}
+    .carousel-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(245,200,66,.3);background:transparent;color:var(--gold);font-size:1.2rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+    .carousel-btn:hover{background:var(--gold);color:var(--navy)}
+    .carousel-dots{display:flex;gap:.5rem}
+    .carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(245,200,66,.3);cursor:pointer;border:none;transition:var(--transition)}
+    .carousel-dot.active{background:var(--gold);transform:scale(1.4)}
+
+    /* Rotating mandala */
+    .mandala-wrap{display:flex;justify-content:center;padding:2rem 0}
+    .mandala-container{width:240px;height:240px;position:relative}
+    .mandala-container>svg{width:100%;height:100%;animation:spinM 20s linear infinite;filter:drop-shadow(0 0 20px rgba(245,200,66,.5))}
+    .mandala-inner{position:absolute;top:50%;left:50%;width:64%;height:64%;transform:translate(-50%,-50%)}
+    .mandala-inner svg{width:100%;height:100%;animation:spinM 14s linear infinite reverse}
+    .mandala-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.8rem;animation:flicker 1.5s infinite alternate}
+    @keyframes spinM{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    /* Back to top */
+    .back-top{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);border:none;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 20px rgba(245,200,66,.4);transition:var(--transition);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:200}
+    .back-top.visible{opacity:1;pointer-events:all}
+    .back-top:hover{transform:scale(1.15) translateY(-3px)}
+
+    .page-footer{text-align:center;padding:2rem;font-size:.82rem;color:var(--ivory-dim);opacity:.5;border-top:1px solid rgba(245,200,66,.1);position:relative;z-index:1}
+
+    /* Festive section separator */
+    .festival-sep{text-align:center;padding:1.5rem 0;font-size:1.3rem;letter-spacing:.5rem;color:var(--gold);opacity:.5;position:relative;z-index:1}
+  </style>
+</head>
+<body>
+<div class="stars-bg" aria-hidden="true"></div>
+<!-- Ambient Sparkle Canvas -->
+<canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+<!-- Floating Lanterns -->
+<div class="lantern-layer" id="lanternLayer" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="navbar" role="navigation">
+  <a href="index.html" class="logo"><span>🪔</span> Diwali Celebration</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="wishes.html">Wishes</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Diya Parade Strip -->
+  <div class="diya-parade" aria-hidden="true">
+    <div class="diya-parade-inner" id="diyadParade"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="gallery-hero">
+    <div class="hero-badge">🪔 Visual Celebration Gallery</div>
+    <h1>Diwali — A Festival<br/>Of A Thousand Lights</h1>
+    <p>Immerse yourself in the breathtaking beauty of India's grandest celebration — from glowing diyas and vibrant rangolis to fireworks that light up the sky.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">🪔</span><span class="stat-label">Diyas Lit</span></div>
+      <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Days of Festival</span></div>
+      <div class="stat-item"><span class="stat-num">1B+</span><span class="stat-label">Celebrants Worldwide</span></div>
+      <div class="stat-item"><span class="stat-num">5000+</span><span class="stat-label">Years of Tradition</span></div>
+    </div>
+  </header>
+
+  <!-- PHOTO GALLERY -->
+  <section class="photo-section" aria-label="Diwali photo gallery">
+    <div class="section-divider">📸</div>
+    <h2 class="section-title">Celebration in Pictures</h2>
+    <p class="section-subtitle">Click any photo to view full screen</p>
+
+    <div class="photo-tabs">
+      <button class="ptab active" data-cat="all">All</button>
+      <button class="ptab" data-cat="diyas">Diyas</button>
+      <button class="ptab" data-cat="fireworks">Fireworks</button>
+      <button class="ptab" data-cat="rangoli">Rangoli</button>
+      <button class="ptab" data-cat="tradition">Tradition</button>
+    </div>
+
+    <div class="photo-grid" id="photoGrid"></div>
+  </section>
+
+  <div class="festival-sep">✦ 🪔 ✦ 🎆 ✦ 🏵️ ✦ 🌸 ✦ 🪔 ✦</div>
+
+  <!-- RANGOLI CANVAS ART -->
+  <section class="rangoli-section" aria-label="Rangoli art patterns">
+    <div class="section-divider">🏵️</div>
+    <h2 class="section-title">Traditional Rangoli Art</h2>
+    <p class="section-subtitle">Hand-crafted digital patterns inspired by Indian folk art</p>
+
+    <!-- Rotating Mandala -->
+    <div class="mandala-wrap">
+      <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="translate(100,100)">
+            <circle r="95" fill="none" stroke="rgba(245,200,66,0.15)" stroke-width="1"/>
+            <ellipse id="op" cx="0" cy="-70" rx="10" ry="22" fill="none" stroke="#f5c842" stroke-width="1.5" opacity=".6"/>
+            <use href="#op" transform="rotate(30)"/><use href="#op" transform="rotate(60)"/>
+            <use href="#op" transform="rotate(90)"/><use href="#op" transform="rotate(120)"/>
+            <use href="#op" transform="rotate(150)"/><use href="#op" transform="rotate(180)"/>
+            <use href="#op" transform="rotate(210)"/><use href="#op" transform="rotate(240)"/>
+            <use href="#op" transform="rotate(270)"/><use href="#op" transform="rotate(300)"/>
+            <use href="#op" transform="rotate(330)"/>
+            <polygon id="dm" points="0,-88 6,-80 0,-72 -6,-80" fill="#ff8c00" opacity=".5"/>
+            <use href="#dm" transform="rotate(45)"/><use href="#dm" transform="rotate(90)"/>
+            <use href="#dm" transform="rotate(135)"/><use href="#dm" transform="rotate(180)"/>
+            <use href="#dm" transform="rotate(225)"/><use href="#dm" transform="rotate(270)"/>
+            <use href="#dm" transform="rotate(315)"/>
+            <circle cx="0" cy="-58" r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="40" cy="-41" r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="58" cy="0"   r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="40" cy="41"  r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="0"  cy="58"  r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="-40" cy="41" r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="-58" cy="0"  r="3" fill="#fde87a" opacity=".7"/>
+            <circle cx="-40" cy="-41" r="3" fill="#fde87a" opacity=".7"/>
+          </g>
+        </svg>
+        <div class="mandala-inner">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="translate(60,60)">
+              <circle r="50" fill="rgba(13,13,43,.8)" stroke="rgba(245,200,66,.2)" stroke-width="1"/>
+              <ellipse id="ip" cx="0" cy="-36" rx="7" ry="14" fill="rgba(232,93,117,.4)" stroke="#e85d75" stroke-width=".8"/>
+              <use href="#ip" transform="rotate(45)"/><use href="#ip" transform="rotate(90)"/>
+              <use href="#ip" transform="rotate(135)"/><use href="#ip" transform="rotate(180)"/>
+              <use href="#ip" transform="rotate(225)"/><use href="#ip" transform="rotate(270)"/>
+              <use href="#ip" transform="rotate(315)"/>
+              <circle r="18" fill="rgba(245,200,66,.06)" stroke="rgba(245,200,66,.3)" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mandala-core">🪔</div>
+      </div>
+    </div>
+
+    <div class="rangoli-grid" id="rangoliGrid"></div>
+  </section>
+
+  <!-- FACTS CAROUSEL -->
+  <section class="facts-section" aria-label="Diwali facts">
+    <div class="section-divider">✦</div>
+    <h2 class="section-title">Did You Know?</h2>
+    <p class="section-subtitle">Fascinating stories and traditions of Diwali</p>
+    <div class="carousel-wrapper">
+      <div class="fact-slide active"><span class="fact-icon">🕯️</span><h3>A Billion Lamps</h3><p>During Diwali over one billion people light oil lamps — making it one of the most luminous celebrations on Earth, even visible from space!</p></div>
+      <div class="fact-slide"><span class="fact-icon">📅</span><h3>Five Days of Celebration</h3><p>Diwali spans five days: Dhanteras, Naraka Chaturdashi, Lakshmi Puja, Govardhan Puja, and Bhai Dooj — each with unique customs and devotion.</p></div>
+      <div class="fact-slide"><span class="fact-icon">🏵️</span><h3>Rangoli's Ancient Roots</h3><p>Rangoli art dates back over 5,000 years. These patterns are believed to ward off evil and invite the goddess Lakshmi into the home.</p></div>
+      <div class="fact-slide"><span class="fact-icon">🌍</span><h3>A Global Festival</h3><p>Diwali is celebrated in over 20 countries — India, Nepal, Sri Lanka, Singapore, Malaysia, UK, USA and more — a truly global festival of light.</p></div>
+      <div class="fact-slide"><span class="fact-icon">🍬</span><h3>Sweet Traditions</h3><p>Over 400,000 tonnes of sweets are made and exchanged during Diwali. Kaju katli, gulab jamun, besan ladoo — each carries a wish for joy.</p></div>
+      <div class="fact-slide"><span class="fact-icon">🔥</span><h3>Why Diyas?</h3><p>The diya symbolises the removal of spiritual darkness. Lighting one represents the inner light that protects from darkness and ignorance.</p></div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevFact" aria-label="Previous">&#8592;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="nextFact" aria-label="Next">&#8594;</button>
+    </div>
+  </section>
+
+  <footer class="page-footer">🪔 Diwali Celebration 2026 · <a href="index.html" style="color:var(--gold);text-decoration:none">Home</a> · <a href="wishes.html" style="color:var(--gold);text-decoration:none">Wishes</a></footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&#8592;</button>
+    <img class="lb-img" id="lbImg" src="" alt=""/>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&#8594;</button>
+    <div class="lb-caption"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+/* NAV */
+document.getElementById('navToggle').addEventListener('click',function(){
+  const nl=document.getElementById('navLinks');
+  const open=nl.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
+});
+
+/* ════ DIYA PARADE ════ */
+(function(){
+  const sym=['🪔','✨','🌸','⭐','🎆','🏵️','🌟','💫','🎇','🌺'];
+  const inner=document.getElementById('diyadParade');
+  const row=sym.concat(sym).concat(sym); // triple for seamless loop
+  inner.innerHTML=row.map(s=>`<span style="animation-delay:${Math.random()*1.5}s">${s}</span>`).join('');
+  // Duplicate for seamless marquee
+  inner.innerHTML+=inner.innerHTML;
+})();
+
+/* ════ FLOATING LANTERNS ════ */
+(function(){
+  const layer=document.getElementById('lanternLayer');
+  function spawnLantern(){
+    const el=document.createElement('div');
+    el.className='lantern';
+    el.innerHTML='<div class="lantern-body"></div><div class="lantern-tail"></div>';
+    el.style.left=Math.random()*100+'vw';
+    const dur=10+Math.random()*14;
+    const drift=((Math.random()-0.5)*120)+'px';
+    el.style.setProperty('--drift',drift);
+    el.style.animationDuration=dur+'s';
+    el.style.animationDelay=Math.random()*5+'s';
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+5)*1000);
+  }
+  for(let i=0;i<8;i++) setTimeout(spawnLantern,i*900);
+  setInterval(spawnLantern,2500);
+})();
+
+/* ════ AMBIENT SPARKLE CANVAS ════ */
+(function(){
+  const canvas=document.getElementById('sparkle-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize(); window.addEventListener('resize',resize);
+
+  const COLS=['#f5c842','#fde87a','#ff8c00','#ffb347','#e85d75','#fff','#c0392b'];
+  const sparks=[];
+
+  class Spark{
+    constructor(){this.reset();}
+    reset(){
+      this.x=Math.random()*W;
+      this.y=Math.random()*H;
+      this.r=0.5+Math.random()*2;
+      this.alpha=0;
+      this.maxA=0.3+Math.random()*0.7;
+      this.speed=0.008+Math.random()*0.015;
+      this.phase=Math.random()*Math.PI*2;
+      this.color=COLS[Math.floor(Math.random()*COLS.length)];
+      this.vx=(Math.random()-0.5)*0.3;
+      this.vy=(Math.random()-0.5)*0.2;
+    }
+    update(){
+      this.phase+=this.speed;
+      this.alpha=Math.abs(Math.sin(this.phase))*this.maxA;
+      this.x+=this.vx; this.y+=this.vy;
+      if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+    }
+    draw(){
+      ctx.save();
+      ctx.globalAlpha=this.alpha;
+      ctx.fillStyle=this.color;
+      ctx.shadowColor=this.color;
+      ctx.shadowBlur=8;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for(let i=0;i<140;i++) sparks.push(new Spark());
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    sparks.forEach(s=>{s.update();s.draw();});
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ════ PHOTO DATA ════ */
+const PHOTOS=[
+  {src:'images/diwali_diyas_temple.png',title:'Thousand Diyas at Temple',desc:'Clay oil lamps arranged in mesmerising patterns illuminate temple steps during Diwali night.',cat:'diyas',tall:true},
+  {src:'images/diwali_fireworks_night.png',title:'Fireworks Over the City',desc:'Spectacular colourful bursts light up the Indian sky as families celebrate together.',cat:'fireworks',tall:false},
+  {src:'images/diwali_rangoli_colorful.png',title:'Vibrant Rangoli Creation',desc:'Artisans craft intricate rangoli mandala with marigold petals and coloured powders.',cat:'rangoli',tall:false},
+  {src:'images/diwali_family_puja.png',title:'Lakshmi Puja Ceremony',desc:'A family gathers in traditional attire to perform Lakshmi puja, seeking blessings of wealth.',cat:'tradition',tall:true},
+  {src:'images/diwali_sweets_mithai.png',title:'Festival Sweets & Mithai',desc:'A lavish spread of kaju katli, gulab jamun, ladoo and jalebi — the taste of Diwali.',cat:'tradition',tall:false},
+  {src:'images/diwali_sky_lanterns.png',title:'Sky Lanterns Rising',desc:'Hundreds of glowing lanterns released into the night sky, each carrying a wish and a prayer.',cat:'fireworks',tall:true},
+  {src:'images/diwali_home_decoration.png',title:'Decorated Home Entrance',desc:'A traditional house entrance glows with rows of diyas, marigold garlands, and fresh rangoli.',cat:'diyas',tall:false},
+  {src:'images/diwali_woman_lighting_diya.png',title:'The First Diya',desc:'A woman in silk saree lights the first diya of the evening — a moment of grace and devotion.',cat:'tradition',tall:true},
+];
+
+const photoGrid=document.getElementById('photoGrid');
+let currentCat='all';
+let lbIndex=0;
+let visiblePhotos=[];
+
+function buildPhotoGrid(){
+  photoGrid.innerHTML='';
+  visiblePhotos=PHOTOS.filter(p=>currentCat==='all'||p.cat===currentCat);
+  visiblePhotos.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='photo-card card';
+    card.innerHTML=`
+      <img src="${p.src}" alt="${p.title}" loading="lazy"/>
+      <div class="zoom-icon">⤢</div>
+      <div class="photo-card-overlay">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <span class="tag">${p.cat}</span>
+      </div>`;
+    card.addEventListener('click',()=>openLightbox(i));
+    photoGrid.appendChild(card);
+  });
+}
+buildPhotoGrid();
+
+/* Photo tabs */
+document.querySelectorAll('.ptab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat=btn.dataset.cat;
+    buildPhotoGrid();
+  });
+});
+
+/* ════ LIGHTBOX ════ */
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lbImg');
+const lbTitle=document.getElementById('lbTitle');
+const lbDesc=document.getElementById('lbDesc');
+
+function openLightbox(idx){
+  lbIndex=idx;
+  updateLb();
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.style.overflow='';
+}
+function updateLb(){
+  const p=visiblePhotos[lbIndex];
+  lbImg.src=p.src; lbImg.alt=p.title;
+  lbTitle.textContent=p.title;
+  lbDesc.textContent=p.desc;
+}
+document.getElementById('lbClose').addEventListener('click',closeLightbox);
+document.getElementById('lbPrev').addEventListener('click',()=>{lbIndex=(lbIndex-1+visiblePhotos.length)%visiblePhotos.length;updateLb();});
+document.getElementById('lbNext').addEventListener('click',()=>{lbIndex=(lbIndex+1)%visiblePhotos.length;updateLb();});
+lb.addEventListener('click',e=>{if(e.target===lb) closeLightbox();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft'){lbIndex=(lbIndex-1+visiblePhotos.length)%visiblePhotos.length;updateLb();}
+  if(e.key==='ArrowRight'){lbIndex=(lbIndex+1)%visiblePhotos.length;updateLb();}
+});
+
+/* ════ RANGOLI CANVAS PATTERNS ════ */
+const RANGOLI=[
+  {name:'Lotus Bloom',      desc:'Eight-petalled lotus, symbol of purity', colors:['#c0392b','#f5c842','#ff8c00','#fde87a','#6a0dad'],type:'lotus'},
+  {name:'Star Mandala',     desc:'Radiant overlapping eight-pointed star',  colors:['#f5c842','#ff8c00','#fde87a','#e85d75','#fff'],  type:'star'},
+  {name:'Diya Flame',       desc:'Glowing diya with sparkling dot halo',    colors:['#ff8c00','#f5c842','#c0392b','#fde87a','#ffb347'],type:'diya'},
+  {name:'Peacock Fan',      desc:'Iridescent peacock feather spread',        colors:['#00b894','#6a0dad','#f5c842','#0984e3','#e85d75'],type:'peacock'},
+  {name:'Rose Garland',     desc:'Concentric rose petal rings',              colors:['#e85d75','#f7a8b8','#f5c842','#c0392b','#fde87a'],type:'rose'},
+  {name:'Sacred Om',        desc:'Sacred Om halo in festival gold',          colors:['#f5c842','#ff8c00','#fde87a','#c0392b','#1a1a5e'],type:'om'},
+  {name:'Diamond Net',      desc:'Geometric diamond lattice in gold',        colors:['#f5c842','#fde87a','#ff8c00','#ffb347','#fff'],  type:'diamond'},
+  {name:'Geo Hexagon',      desc:'Interlocking festival hexagon tile',       colors:['#6a0dad','#f5c842','#ff8c00','#00b894','#fde87a'],type:'hex'},
+];
+
+function drawRangoli(canvas,item){
+  const ctx=canvas.getContext('2d');
+  const S=canvas.width,cx=S/2,cy=S/2,r=S*0.42;
+  const [c1,c2,c3,c4,c5]=item.colors;
+  ctx.clearRect(0,0,S,S);
+  ctx.fillStyle='rgba(13,13,43,0.95)';ctx.fillRect(0,0,S,S);
+  const t=item.type;
+  if(t==='lotus'){
+    for(let i=0;i<8;i++){const a=i*Math.PI*2/8-Math.PI/2;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);const g=ctx.createRadialGradient(0,-r*.55,2,0,-r*.55,r*.45);g.addColorStop(0,c1);g.addColorStop(1,'transparent');ctx.beginPath();ctx.ellipse(0,-r*.55,r*.18,r*.45,0,0,Math.PI*2);ctx.fillStyle=g;ctx.globalAlpha=.85;ctx.fill();ctx.restore();}
+    for(let i=0;i<8;i++){const a=i*Math.PI*2/8;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-r*.32,r*.1,r*.28,0,0,Math.PI*2);ctx.fillStyle=c2;ctx.globalAlpha=.9;ctx.fill();ctx.restore();}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,r*.14,0,Math.PI*2);ctx.fillStyle=c2;ctx.fill();
+    for(let i=0;i<16;i++){const a=i*Math.PI*2/16;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*.72,cy+Math.sin(a)*r*.72,4,0,Math.PI*2);ctx.fillStyle=c3;ctx.fill();}
+  }
+  else if(t==='star'){
+    const ds=(pts,outer,inner,color,alpha)=>{ctx.beginPath();ctx.globalAlpha=alpha;for(let i=0;i<pts*2;i++){const rr=i%2===0?outer:inner;const a=i*Math.PI/pts-Math.PI/2;i===0?ctx.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}ctx.closePath();ctx.fillStyle=color;ctx.fill();};
+    ds(8,r,r*.4,c1,.8);ds(8,r*.7,r*.3,c2,.7);ds(8,r*.45,r*.2,c3,.9);ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,r*.14,0,Math.PI*2);ctx.fillStyle=c4;ctx.fill();
+    for(let i=0;i<24;i++){const a=i*Math.PI*2/24;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*.85,cy+Math.sin(a)*r*.85,3,0,Math.PI*2);ctx.fillStyle=c5;ctx.fill();}
+  }
+  else if(t==='diya'){
+    const fG=ctx.createRadialGradient(cx,cy-r*.15,2,cx,cy,r*.7);fG.addColorStop(0,'rgba(255,215,0,.9)');fG.addColorStop(.4,c1);fG.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(cx,cy,r*.7,0,Math.PI*2);ctx.fillStyle=fG;ctx.fill();
+    ctx.beginPath();ctx.ellipse(cx,cy+r*.2,r*.38,r*.22,0,0,Math.PI*2);ctx.fillStyle=c3;ctx.fill();ctx.strokeStyle=c1;ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,cy+r*.05);ctx.lineTo(cx,cy-r*.08);ctx.strokeStyle='#555';ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy-r*.05,r*.08,r*.15,0,0,Math.PI*2);
+    const fg=ctx.createRadialGradient(cx,cy-r*.05,1,cx,cy-r*.05,r*.15);fg.addColorStop(0,'#fff');fg.addColorStop(.5,c2);fg.addColorStop(1,'transparent');ctx.fillStyle=fg;ctx.fill();
+    for(let i=0;i<12;i++){const a=i*Math.PI*2/12;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*.88,cy+Math.sin(a)*r*.88,4,0,Math.PI*2);ctx.fillStyle=c2;ctx.globalAlpha=.8;ctx.fill();}ctx.globalAlpha=1;
+  }
+  else if(t==='peacock'){
+    for(let i=0;i<11;i++){const a=-Math.PI/2+(i-5)*.18;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-r*.6,r*.07,r*.45,0,0,Math.PI*2);ctx.fillStyle=[c1,c2,c3,c4,c5][i%5];ctx.globalAlpha=.75;ctx.fill();ctx.beginPath();ctx.arc(0,-r*.82,r*.065,0,Math.PI*2);ctx.fillStyle=c5;ctx.globalAlpha=.9;ctx.fill();ctx.beginPath();ctx.arc(0,-r*.82,r*.035,0,Math.PI*2);ctx.fillStyle=c3;ctx.fill();ctx.restore();}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.ellipse(cx,cy+r*.12,r*.18,r*.3,0,0,Math.PI*2);ctx.fillStyle=c1;ctx.fill();ctx.beginPath();ctx.arc(cx,cy-r*.18,r*.11,0,Math.PI*2);ctx.fillStyle=c2;ctx.fill();
+  }
+  else if(t==='rose'){
+    for(let ring=5;ring>=1;ring--){const petals=ring*4,rr=r*ring/5,fc=[c1,c2,c3,c4,c5][ring-1];for(let i=0;i<petals;i++){const a=i*Math.PI*2/petals;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-rr*.55,rr*.15,rr*.35,0,0,Math.PI*2);ctx.fillStyle=fc;ctx.globalAlpha=.7;ctx.fill();ctx.restore();}}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,r*.1,0,Math.PI*2);ctx.fillStyle=c2;ctx.fill();
+  }
+  else if(t==='om'){
+    for(let i=0;i<24;i++){const a=i*Math.PI*2/24;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*.82,cy+Math.sin(a)*r*.82,4,0,Math.PI*2);ctx.fillStyle=c1;ctx.globalAlpha=i%3===0?1:.5;ctx.fill();}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,r*.6,0,Math.PI*2);ctx.strokeStyle=c2;ctx.lineWidth=3;ctx.globalAlpha=.6;ctx.stroke();ctx.globalAlpha=1;
+    ctx.font=`bold ${r*.9}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=c1;ctx.globalAlpha=.85;ctx.fillText('ॐ',cx,cy+r*.04);ctx.globalAlpha=1;
+  }
+  else if(t==='diamond'){
+    const pitch=S/5;for(let row=0;row<=5;row++)for(let col=0;col<=5;col++){const x=col*pitch,y=row*pitch;ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.beginPath();ctx.rect(-pitch*.28,-pitch*.28,pitch*.56,pitch*.56);ctx.strokeStyle=c1;ctx.lineWidth=2;ctx.globalAlpha=.55;ctx.stroke();ctx.restore();ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=c2;ctx.globalAlpha=.8;ctx.fill();}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,r*.28,0,Math.PI*2);ctx.fillStyle=c3;ctx.globalAlpha=.4;ctx.fill();ctx.globalAlpha=1;
+  }
+  else if(t==='hex'){
+    const hexR=S*.12;
+    function hexPath(x,y,hr){ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(x+Math.cos(a)*hr,y+Math.sin(a)*hr);}ctx.closePath();}
+    for(let row=0;row<5;row++)for(let col=0;col<5;col++){const x=col*hexR*1.75+(row%2)*hexR*.875,y=row*hexR*1.52;const fc=[c1,c2,c3,c4,c5][(row+col)%5];hexPath(x,y,hexR*.9);ctx.strokeStyle=fc;ctx.lineWidth=1.5;ctx.globalAlpha=.65;ctx.stroke();hexPath(x,y,hexR*.5);ctx.fillStyle=fc;ctx.globalAlpha=.25;ctx.fill();}
+    ctx.globalAlpha=1;hexPath(cx,cy,hexR*1.1);ctx.fillStyle=c1;ctx.globalAlpha=.5;ctx.fill();ctx.globalAlpha=1;
+  }
+}
+
+const rGrid=document.getElementById('rangoliGrid');
+RANGOLI.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='rangoli-card';
+  const canvas=document.createElement('canvas');
+  canvas.width=280;canvas.height=280;canvas.setAttribute('aria-hidden','true');
+  const overlay=document.createElement('div');
+  overlay.className='rangoli-card-overlay';
+  overlay.innerHTML=`<h3>${item.name}</h3><p>${item.desc}</p>`;
+  card.appendChild(canvas);card.appendChild(overlay);
+  rGrid.appendChild(card);
+  drawRangoli(canvas,item);
+});
+
+/* ════ FACTS CAROUSEL ════ */
+(function(){
+  const slides=document.querySelectorAll('.fact-slide');
+  const dotsEl=document.getElementById('carouselDots');
+  let current=0,timer;
+  slides.forEach((_,i)=>{const dot=document.createElement('button');dot.className='carousel-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Fact '+(i+1));dot.addEventListener('click',()=>go(i));dotsEl.appendChild(dot);});
+  function go(idx){slides[current].classList.remove('active');dotsEl.children[current].classList.remove('active');current=(idx+slides.length)%slides.length;slides[current].classList.add('active');dotsEl.children[current].classList.add('active');clearInterval(timer);timer=setInterval(()=>go(current+1),5000);}
+  document.getElementById('nextFact').addEventListener('click',()=>go(current+1));
+  document.getElementById('prevFact').addEventListener('click',()=>go(current-1));
+  timer=setInterval(()=>go(current+1),5000);
+})();
+
+/* Back to top */
+const bt=document.getElementById('backTop');
+window.addEventListener('scroll',()=>bt.classList.toggle('visible',window.scrollY>300));
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>

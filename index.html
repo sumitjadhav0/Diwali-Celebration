@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diwali Celebration – Festival of Lights</title>
+  <meta name="description" content="Celebrate Diwali, the Festival of Lights — with fireworks, diyas, and the warmth of tradition." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+    }
+    #fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245,200,66,0.12);
+      border: 1px solid rgba(245,200,66,0.3);
+      border-radius: var(--radius-full);
+      padding: 0.4rem 1.2rem;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 45%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      animation: fadeInUp 1s 0.2s ease both;
+      text-shadow: none;
+    }
+    .hero-title-sub {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      color: var(--ivory-dim);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      animation: fadeInUp 1s 0.4s ease both;
+      margin-bottom: 1.5rem;
+    }
+    .hero-diya-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      animation: fadeInUp 1s 0.5s ease both;
+    }
+    .hero-diya-row .diya-icon { font-size: 2.6rem; }
+    .hero-description {
+      font-size: 1.05rem;
+      color: var(--ivory-dim);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      opacity: 0.85;
+      animation: fadeInUp 1s 0.6s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s 0.8s ease both;
+    }
+
+    /* ── Countdown ── */
+    .countdown-section {
+      padding: 5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 100px;
+    }
+    .countdown-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      min-width: 90px;
+      text-align: center;
+      padding: 1rem 1.2rem;
+      background-color: rgba(245,200,66,0.06);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .countdown-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      opacity: 0.7;
+    }
+    .countdown-colon {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.5;
+      align-self: center;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── Features (Festival Info) ── */
+    .features-section {
+      padding: 4rem 2rem 6rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .feature-card {
+      padding: 2rem 1.6rem;
+      text-align: center;
+      cursor: default;
+    }
+    .feature-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 10px rgba(245,200,66,0.5));
+      transition: transform 0.4s ease;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.25) rotate(8deg); }
+    .feature-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.04em;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--ivory-dim);
+      opacity: 0.8;
+      line-height: 1.7;
+    }
+
+    /* ── Floating CSS Lanterns ── */
+    .lantern{position:absolute;bottom:-100px;display:flex;flex-direction:column;align-items:center;animation:riseUp linear infinite;opacity:0}
+    .lantern-body{width:28px;height:38px;background:radial-gradient(ellipse at 40% 35%,#ffefb0 0%,#ff8c00 55%,#c0392b 100%);border-radius:50% 50% 40% 40%;box-shadow:0 0 18px 6px rgba(255,180,0,0.7),0 0 40px 12px rgba(255,120,0,0.3);position:relative}
+    .lantern-body::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:14px;height:10px;background:#c8961e;border-radius:50% 50% 0 0}
+    .lantern-body::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:12px;height:8px;background:#c8961e;border-radius:0 0 50% 50%}
+    .lantern-tail{width:2px;height:18px;background:linear-gradient(#c8961e,transparent);margin-top:2px}
+    @keyframes riseUp{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:0.9}80%{opacity:0.7}100%{transform:translateY(-110vh) translateX(var(--drift));opacity:0}}
+    /* Diya Parade */
+    .diya-parade{width:100%;overflow:hidden;padding:1rem 0;background:rgba(245,200,66,0.06);border-bottom:1px solid rgba(245,200,66,0.12);position:relative;z-index:2}
+    .diya-parade-inner{display:flex;gap:2.5rem;animation:marquee 22s linear infinite;width:max-content}
+    .diya-parade-inner span{font-size:1.8rem;filter:drop-shadow(0 0 8px #ff8c00);animation:flicker 1.5s infinite alternate}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .float-diya {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(-10deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      85%  { opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--ivory-dim);
+      opacity: 0.5;
+      border-top: 1px solid rgba(245,200,66,0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Stars Background -->
+  <div class="stars-bg" aria-hidden="true"></div>
+  <!-- Ambient Sparkle Canvas -->
+  <canvas id="sparkle-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.5" aria-hidden="true"></canvas>
+  <!-- Floating Lanterns -->
+  <div class="lantern-layer" id="lanternLayer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden" aria-hidden="true"></div>
+  <!-- Floating Diyas (ambient) -->
+  <div class="floating-diyas" id="floatingDiyas" aria-hidden="true"></div>
+
+  <!-- Diya Parade Strip -->
+  <div class="diya-parade" aria-hidden="true"><div class="diya-parade-inner" id="diyadParade"></div></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span>🪔</span> Diwali Celebration
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="wishes.html">Wishes</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+    <!-- Hero Section -->
+    <section class="hero" id="hero" aria-label="Hero section">
+      <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <div class="hero-badge">✦ Festival of Lights · 2026 ✦</div>
+        <h1 class="hero-title">Happy<br/>Diwali</h1>
+        <p class="hero-title-sub">दीपावली की शुभकामनाएँ</p>
+        <div class="hero-diya-row">
+          <span class="diya-icon" style="animation-delay:0s">🪔</span>
+          <span class="diya-icon" style="animation-delay:0.3s">✨</span>
+          <span class="diya-icon" style="animation-delay:0.6s">🪔</span>
+          <span class="diya-icon" style="animation-delay:0.9s">✨</span>
+          <span class="diya-icon" style="animation-delay:1.2s">🪔</span>
+        </div>
+        <p class="hero-description">
+          Wishing you and your loved ones a Diwali filled with the warm glow of diyas,
+          the sweetness of mithai, the brilliance of fireworks, and the joy of togetherness.
+        </p>
+        <div class="hero-actions">
+          <a href="wishes.html" class="btn btn-primary">🎁 Send Wishes</a>
+          <a href="gallery.html" class="btn btn-outline">🎨 Explore Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section" aria-label="Countdown to Diwali 2026">
+      <div class="section-divider">🪔</div>
+      <h2 class="section-title">Countdown to Diwali 2026</h2>
+      <p class="section-subtitle">November 8, 2026 — Mark Your Calendars</p>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-item">
+          <div class="countdown-number" id="cdDays">---</div>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="cdHours">--</div>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="cdMins">--</div>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="cdSecs">--</div>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features / About Cards -->
+    <section class="features-section" aria-label="About Diwali">
+      <div class="section-divider">✨</div>
+      <h2 class="section-title">The Spirit of Diwali</h2>
+      <p class="section-subtitle">Five days of light, love, and celebration</p>
+      <div class="features-grid">
+        <article class="card feature-card">
+          <span class="feature-icon">🪔</span>
+          <h3>Diyas & Lights</h3>
+          <p>Thousands of clay lamps illuminate homes and streets, symbolising the victory of light over darkness and knowledge over ignorance.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon">🎆</span>
+          <h3>Fireworks</h3>
+          <p>The night sky erupts with colourful bursts of light, filling the air with celebration, laughter, and the crackling joy of community.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon">🏵️</span>
+          <h3>Rangoli</h3>
+          <p>Intricate patterns crafted from coloured powders, flowers and petals adorn doorways to welcome Lakshmi and bring good fortune.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon">🙏</span>
+          <h3>Lakshmi Puja</h3>
+          <p>Families gather to worship Goddess Lakshmi and Lord Ganesha, seeking blessings of wealth, prosperity, and wisdom.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon">🍬</span>
+          <h3>Sweets & Mithai</h3>
+          <p>Barfi, gulab jamun, kheer — the exchange of homemade sweets and gifts strengthens bonds between friends and family.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon">👗</span>
+          <h3>New Clothes</h3>
+          <p>Donning bright, festive attire symbolises new beginnings, joy, and the sharing of prosperity with all those around us.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>🪔 Made with love for Diwali 2026 · Festival of Lights · <a href="gallery.html" style="color:var(--gold);text-decoration:none;">Gallery</a> · <a href="wishes.html" style="color:var(--gold);text-decoration:none;">Wishes</a></p>
+    </footer>
+  </div><!-- /page-wrap -->
+
+  <script>
+  /* ── NAVIGATION TOGGLE ── */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+
+  /* ── DIYA PARADE ── */
+  (function(){
+    const sym=['🪔','✨','🌸','⭐','🎆','🏵️','🌟','💫','🎇','🌺'];
+    const inner=document.getElementById('diyadParade');
+    const row=sym.concat(sym).concat(sym);
+    inner.innerHTML=row.map(s=>`<span style="animation-delay:${Math.random()*1.5}s">${s}</span>`).join('');
+    inner.innerHTML+=inner.innerHTML;
+  })();
+
+  /* ── FLOATING LANTERNS ── */
+  (function(){
+    const layer=document.getElementById('lanternLayer');
+    function spawnLantern(){
+      const el=document.createElement('div');
+      el.className='lantern';
+      el.innerHTML='<div class="lantern-body"></div><div class="lantern-tail"></div>';
+      el.style.left=Math.random()*100+'vw';
+      const dur=10+Math.random()*14;
+      const drift=((Math.random()-0.5)*120)+'px';
+      el.style.setProperty('--drift',drift);
+      el.style.animationDuration=dur+'s';
+      el.style.animationDelay=Math.random()*5+'s';
+      layer.appendChild(el);
+      setTimeout(()=>el.remove(),(dur+5)*1000);
+    }
+    for(let i=0;i<8;i++) setTimeout(spawnLantern,i*900);
+    setInterval(spawnLantern,2500);
+  })();
+
+  /* ── AMBIENT SPARKLE CANVAS ── */
+  (function(){
+    const canvas=document.getElementById('sparkle-canvas');
+    const ctx=canvas.getContext('2d');
+    let W,H;
+    function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+    resize(); window.addEventListener('resize',resize);
+    const COLS=['#f5c842','#fde87a','#ff8c00','#ffb347','#e85d75','#fff'];
+    const sparks=[];
+    class Spark{
+      constructor(){this.reset();}
+      reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=0.5+Math.random()*2;this.alpha=0;this.maxA=0.3+Math.random()*0.6;this.speed=0.008+Math.random()*0.015;this.phase=Math.random()*Math.PI*2;this.color=COLS[Math.floor(Math.random()*COLS.length)];this.vx=(Math.random()-0.5)*0.3;this.vy=(Math.random()-0.5)*0.2;}
+      update(){this.phase+=this.speed;this.alpha=Math.abs(Math.sin(this.phase))*this.maxA;this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();}
+      draw(){ctx.save();ctx.globalAlpha=this.alpha;ctx.fillStyle=this.color;ctx.shadowColor=this.color;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();ctx.restore();}
+    }
+    for(let i=0;i<120;i++) sparks.push(new Spark());
+    function loop(){ctx.clearRect(0,0,W,H);sparks.forEach(s=>{s.update();s.draw();});requestAnimationFrame(loop);}
+    loop();
+  })();
+
+  /* ── COUNTDOWN TIMER ── */
+  (function() {
+    const target = new Date('2026-11-08T00:00:00');
+    function update() {
+      const now  = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent  = '0';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent  = '00';
+        document.getElementById('cdSecs').textContent  = '00';
+        return;
+      }
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+      document.getElementById('cdDays').textContent  = days;
+      document.getElementById('cdHours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cdMins').textContent  = String(mins).padStart(2,'0');
+      document.getElementById('cdSecs').textContent  = String(secs).padStart(2,'0');
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+
+  /* ── FLOATING DIYAS ── */
+  (function() {
+    const container = document.getElementById('floatingDiyas');
+    const symbols   = ['🪔','✨','🌸','⭐','🌟','💫'];
+    function spawnDiya() {
+      const el = document.createElement('span');
+      el.className = 'float-diya';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left     = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      const dur = 8 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = Math.random() * 4 + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 4) * 1000);
+    }
+    for (let i = 0; i < 14; i++) setTimeout(spawnDiya, i * 600);
+    setInterval(spawnDiya, 1800);
+  })();
+
+  /* ── CANVAS FIREWORKS ── */
+  (function() {
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COLORS = [
+      '#f5c842','#ff8c00','#ffb347','#e85d75','#fde87a',
+      '#c0392b','#ff6384','#6a0dad','#00b894','#f8f8f8'
+    ];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x; this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.radius = 1.5 + Math.random() * 2;
+        this.decay = 0.012 + Math.random() * 0.012;
+        this.gravity = 0.06;
+        this.trail = [];
+      }
+      update() {
+        this.trail.push({ x: this.x, y: this.y, alpha: this.alpha });
+        if (this.trail.length > 6) this.trail.shift();
+        this.vy += this.gravity;
+        this.x  += this.vx;
+        this.y  += this.vy;
+        this.alpha -= this.decay;
+        this.vx *= 0.99;
+        this.vy *= 0.99;
+      }
+      draw() {
+        this.trail.forEach((p, i) => {
+          ctx.save();
+          ctx.globalAlpha = p.alpha * (i / this.trail.length) * 0.4;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, this.radius * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle   = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur  = 8;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      isDead() { return this.alpha <= 0; }
+    }
+
+    class Rocket {
+      constructor() { this.reset(); }
+      reset() {
+        this.x  = W * 0.2 + Math.random() * W * 0.6;
+        this.y  = H;
+        this.vy = -(8 + Math.random() * 8);
+        this.vx = (Math.random() - 0.5) * 2;
+        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.targetY = H * 0.1 + Math.random() * H * 0.45;
+        this.trail  = [];
+        this.done   = false;
+      }
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 12) this.trail.shift();
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.12;
+        if (this.y <= this.targetY) this.done = true;
+      }
+      draw() {
+        this.trail.forEach((p, i) => {
+          ctx.save();
+          ctx.globalAlpha = (i / this.trail.length) * 0.7;
+          ctx.fillStyle   = this.color;
+          ctx.shadowColor = this.color;
+          ctx.shadowBlur  = 6;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+    }
+
+    const particles = [];
+    const rockets   = [];
+    let   lastLaunch = 0;
+
+    function explode(x, y, color) {
+      const count = 80 + Math.floor(Math.random() * 60);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+      /* Optional: second-ring different color */
+      const color2 = COLORS[Math.floor(Math.random() * COLORS.length)];
+      for (let i = 0; i < 24; i++) {
+        const p = new Particle(x, y, color2);
+        p.vx *= 0.5; p.vy *= 0.5;
+        particles.push(p);
+      }
+    }
+
+    function animate(ts) {
+      requestAnimationFrame(animate);
+      ctx.fillStyle = 'rgba(13,13,43,0.18)';
+      ctx.fillRect(0, 0, W, H);
+
+      /* Launch rockets */
+      const interval = 700 + Math.random() * 800;
+      if (ts - lastLaunch > interval || rockets.length === 0) {
+        rockets.push(new Rocket());
+        lastLaunch = ts;
+      }
+
+      /* Rockets */
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.update(); r.draw();
+        if (r.done) {
+          explode(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      /* Particles */
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update(); p.draw();
+        if (p.isDead()) particles.splice(i, 1);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  })();
+  </script>
+</body>
+</html>
